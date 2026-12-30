@@ -2,181 +2,261 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mini Shop</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
-header{background:#1d4ed8;color:white;text-align:center;padding:25px}
-header h1{margin:0 0 8px}
-.container{max-width:1000px;margin:25px auto;padding:15px}
-h2{margin-top:25px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.card,.cart{background:white;padding:18px;border-radius:12px;box-shadow:0 3px 12px #0001}
-.emoji{font-size:42px}
-.price{font-size:20px;font-weight:bold;color:#1d4ed8}
-button{padding:10px 14px;border:0;border-radius:7px;background:#2563eb;color:white;cursor:pointer;margin:3px}
-button:hover{background:#1e40af}
-.remove{background:#dc2626}
-.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ddd;padding:12px 0;flex-wrap:wrap}
-.totals{text-align:right;margin-top:18px}
-.total{font-size:22px;font-weight:bold}
-#message{color:#166534}
-dialog{border:0;border-radius:14px;padding:25px;max-width:420px;width:90%;box-shadow:0 5px 30px #0004}
-dialog::backdrop{background:#0007}
-footer{text-align:center;padding:20px;color:#64748b}
-@media(max-width:480px){header{padding:20px 10px}.cart-row{align-items:flex-start}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .dashboard {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #0002;
+            text-align: center;
+        }
+
+        h1 {
+            color: #273c75;
+            margin-top: 0;
+        }
+
+        .search {
+            display: flex;
+            gap: 8px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #273c75;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #192a56;
+        }
+
+        .weather {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f1f5ff;
+            border-radius: 15px;
+        }
+
+        .icon {
+            font-size: 60px;
+        }
+
+        .temperature {
+            font-size: 45px;
+            font-weight: bold;
+            color: #273c75;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .detail {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            flex: 1;
+        }
+
+        #message {
+            color: #c0392b;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 400px) {
+            .dashboard {
+                padding: 18px;
+            }
+
+            .search button {
+                padding: 10px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<header>
-<h1>🛍️ Mini Shop</h1>
-<p>Simple shopping, everyday essentials</p>
-<p>🛒 Cart items: <strong id="count">0</strong></p>
-</header>
+    <div class="dashboard">
+        <h1>🌦 Weather Dashboard</h1>
 
-<main class="container">
-<h2>Our Products</h2>
-<div class="products" id="products"></div>
+        <form class="search" id="weatherForm">
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter city name"
+                value="Coimbatore"
+                aria-label="City name"
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
 
-<h2>Your Shopping Cart</h2>
-<div class="cart">
-<div id="cartItems">Your cart is empty. Add a product to begin!</div>
-<div class="totals">
-<p>Subtotal: <strong id="subtotal">₹0</strong></p>
-<p>Delivery: <strong id="delivery">₹0</strong></p>
-<p class="total">Total: <strong id="total">₹0</strong></p>
-<button onclick="checkout()">Preview Checkout</button>
-</div>
-<p id="message" role="status"></p>
-</div>
-</main>
+        <p id="message">Search for a city to see its weather.</p>
 
-<dialog id="checkoutDialog">
-<h2>Order Preview</h2>
-<p><strong>Demo only — no payment will be taken.</strong></p>
-<div id="summary"></div>
-<p class="total">Total: <span id="orderTotal"></span></p>
-<button onclick="closeCheckout()">Close</button>
-<button onclick="confirmOrder()">Confirm Demo Order</button>
-</dialog>
+        <div class="weather">
+            <h2 id="city">Coimbatore</h2>
+            <div class="icon" id="icon">🌤️</div>
+            <div class="temperature" id="temperature">--°C</div>
+            <p id="description">Weather information</p>
 
-<footer>Mini Shop | Full Stack Web Development Project 05</footer>
+            <div class="details">
+                <div class="detail">
+                    <strong>💧 Humidity</strong>
+                    <p id="humidity">--%</p>
+                </div>
 
-<script>
-const products=[
-{id:1,name:"Notebook",price:120,emoji:"📒",category:"Stationery"},
-{id:2,name:"Pen Pack",price:80,emoji:"🖊️",category:"Stationery"},
-{id:3,name:"Desk Lamp",price:650,emoji:"💡",category:"Home"},
-{id:4,name:"Water Bottle",price:250,emoji:"🧴",category:"Accessories"},
-{id:5,name:"Headphones",price:799,emoji:"🎧",category:"Electronics"},
-{id:6,name:"Backpack",price:950,emoji:"🎒",category:"Accessories"},
-{id:7,name:"Coffee Mug",price:180,emoji:"☕",category:"Home"},
-{id:8,name:"Wrist Watch",price:1200,emoji:"⌚",category:"Accessories"}
-];
+                <div class="detail">
+                    <strong>💨 Wind</strong>
+                    <p id="wind">-- km/h</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-let cart=JSON.parse(localStorage.getItem("miniShopCart")||"{}");
-const money=n=>n.toLocaleString("en-IN",{style:"currency",currency:"INR"});
+    <script>
+        const form = document.getElementById("weatherForm");
+        const cityInput = document.getElementById("cityInput");
+        const message = document.getElementById("message");
 
-function renderProducts(){
-document.getElementById("products").innerHTML=products.map(p=>`
-<div class="card">
-<div class="emoji">${p.emoji}</div>
-<h3>${p.name}</h3>
-<p>${p.category}</p>
-<p class="price">${money(p.price)}</p>
-<button onclick="addToCart(${p.id})">Add to Cart</button>
-</div>`).join("");
-}
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            getWeather(cityInput.value.trim());
+        });
 
-function addToCart(id){
-cart[id]=(cart[id]||0)+1;
-saveCart();
-document.getElementById("message").textContent="Product added to cart!";
-}
+        async function getWeather(city) {
+            if (!city) {
+                message.textContent = "Please enter a city name.";
+                return;
+            }
 
-function changeQuantity(id,delta){
-cart[id]=(cart[id]||0)+delta;
-if(cart[id]<=0)delete cart[id];
-saveCart();
-}
+            message.textContent = "Loading weather...";
+            
+            try {
+                // Find the city coordinates
+                const geoResponse = await fetch(
+                    "https://geocoding-api.open-meteo.com/v1/search?name=" +
+                    encodeURIComponent(city) +
+                    "&count=1&language=en&format=json"
+                );
 
-function removeItem(id){
-delete cart[id];
-saveCart();
-}
+                if (!geoResponse.ok) {
+                    throw new Error("Could not search for the city.");
+                }
 
-function getTotals(){
-const subtotal=Object.keys(cart).reduce((sum,id)=>{
-const p=products.find(p=>p.id===Number(id));
-return sum+(p?p.price*cart[id]:0);
-},0);
-const delivery=subtotal>0&&subtotal<500?40:0;
-return{subtotal,delivery,total:subtotal+delivery};
-}
+                const geoData = await geoResponse.json();
 
-function saveCart(){
-localStorage.setItem("miniShopCart",JSON.stringify(cart));
-renderCart();
-}
+                if (!geoData.results || geoData.results.length === 0) {
+                    throw new Error("City not found. Try another name.");
+                }
 
-function renderCart(){
-const entries=Object.keys(cart).filter(id=>cart[id]>0);
-const count=entries.reduce((sum,id)=>sum+cart[id],0);
-document.getElementById("count").textContent=count;
-const area=document.getElementById("cartItems");
+                const place = geoData.results[0];
 
-if(entries.length===0){
-area.textContent="Your cart is empty. Add a product to begin!";
-}else{
-area.innerHTML=entries.map(id=>{
-const p=products.find(p=>p.id===Number(id));
-if(!p)return"";
-return `<div class="cart-row">
-<div><strong>${p.name}</strong><br>${money(p.price)} each<br>Line total: ${money(p.price*cart[id])}</div>
-<div>
-<button onclick="changeQuantity(${p.id},-1)">−</button>
-<strong>${cart[id]}</strong>
-<button onclick="changeQuantity(${p.id},1)">+</button>
-<button class="remove" onclick="removeItem(${p.id})">Remove</button>
-</div></div>`;
-}).join("");
-}
-const t=getTotals();
-document.getElementById("subtotal").textContent=money(t.subtotal);
-document.getElementById("delivery").textContent=money(t.delivery);
-document.getElementById("total").textContent=money(t.total);
-}
+                // Get current weather using the city's coordinates
+                const weatherResponse = await fetch(
+                    "https://api.open-meteo.com/v1/forecast?latitude=" +
+                    place.latitude +
+                    "&longitude=" +
+                    place.longitude +
+                    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=auto"
+                );
 
-function checkout(){
-if(Object.keys(cart).length===0){
-document.getElementById("message").textContent="Please add a product before checkout.";
-return;
-}
-const t=getTotals();
-document.getElementById("summary").textContent=
-Object.keys(cart).map(id=>{
-const p=products.find(p=>p.id===Number(id));
-return p?p.name+" × "+cart[id]:"";
-}).filter(Boolean).join(", ");
-document.getElementById("orderTotal").textContent=money(t.total);
-document.getElementById("checkoutDialog").showModal();
-}
+                if (!weatherResponse.ok) {
+                    throw new Error("Could not retrieve weather.");
+                }
 
-function closeCheckout(){
-document.getElementById("checkoutDialog").close();
-}
+                const weatherData = await weatherResponse.json();
+                const current = weatherData.current;
 
-function confirmOrder(){
-document.getElementById("checkoutDialog").close();
-cart={};
-saveCart();
-document.getElementById("message").textContent="Demo order confirmed! No payment was taken.";
-}
+                document.getElementById("city").textContent =
+                    place.name + (place.country ? ", " + place.country : "");
 
-renderProducts();
-renderCart();
-</script>
+                document.getElementById("temperature").textContent =
+                    Math.round(current.temperature_2m) + "°C";
+
+                document.getElementById("humidity").textContent =
+                    current.relative_humidity_2m + "%";
+
+                document.getElementById("wind").textContent =
+                    current.wind_speed_10m + " km/h";
+
+                document.getElementById("description").textContent =
+                    getDescription(current.weather_code);
+
+                document.getElementById("icon").textContent =
+                    getIcon(current.weather_code, current.is_day);
+
+                message.textContent =
+                    "Feels like " + current.apparent_temperature +
+                    "°C · Updated with live weather data";
+
+            } catch (error) {
+                message.textContent = error.message ||
+                    "Something went wrong. Please try again.";
+            }
+        }
+
+        function getDescription(code) {
+            if (code === 0) return "Clear sky";
+            if ([1, 2, 3].includes(code)) return "Partly cloudy";
+            if ([45, 48].includes(code)) return "Foggy";
+            if ([51, 53, 55, 56, 57].includes(code)) return "Drizzle";
+            if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code))
+                return "Rainy";
+            if ([71, 73, 75, 77, 85, 86].includes(code))
+                return "Snowy";
+            if ([95, 96, 99].includes(code)) return "Thunderstorm";
+            return "Current conditions";
+        }
+
+        function getIcon(code, isDay) {
+            if ([95, 96, 99].includes(code)) return "⛈️";
+            if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code))
+                return "🌧️";
+            if ([71, 73, 75, 77, 85, 86].includes(code)) return "❄️";
+            if ([45, 48].includes(code)) return "🌫️";
+            if (code === 0) return isDay ? "☀️" : "🌙";
+            return isDay ? "🌤️" : "☁️";
+        }
+
+        // Load the default city when the page opens
+        getWeather("Coimbatore");
+    </script>
 </body>
 </html>
